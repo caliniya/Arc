@@ -136,6 +136,12 @@ tasks.register("copyUnsafeStuff"){
     }
 }
 
+// Android 直接使用本地项目 classes 时不会经过 jnigen；把 Java16Buffers/UnsafeBuffers
+// 也接到 classes，确保它们进入 Android 的运行时 classpath。
+tasks.named("classes"){
+    dependsOn("copyUnsafeStuff")
+}
+
 tasks.register("cleanNatives"){
     doLast{
         delete("$rootDir/arc-core/csrc/soloud")
