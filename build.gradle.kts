@@ -27,9 +27,9 @@ allprojects{
     }
 
     tasks.withType<JavaCompile>().configureEach{
-        sourceCompatibility = "1.8"
-        targetCompatibility = "1.8"
-        options.compilerArgs.addAll(listOf("--release", "8"))
+        sourceCompatibility = "17"
+        targetCompatibility = "17"
+        options.compilerArgs.addAll(listOf("--release", "17"))
         options.encoding = "UTF-8"
     }
 
